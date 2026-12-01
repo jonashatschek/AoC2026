@@ -5,27 +5,20 @@ public class Day1 : IDay
     public void Run()
     {
 
-        int part1Result = 0;
-        int part2Result = 0;
-
-        var input = File.ReadAllLines("Days/Day1/testInput.txt")
+        var counts = File.ReadAllLines("Days/Day1/testInput.txt")
                             .Select(int.Parse)
-                            .CountBy(n => n)
-                            .ToDictionary();
+                            .CountBy(n => n);
 
+        int ProductOfKeys(IEnumerable<KeyValuePair<int, int>> items) =>
+          items.Take(3).Select(i => i.Key).Aggregate((acc, kv) => acc * kv);
 
-        var mostCommon = input.OrderByDescending(n => n.Value).Take(3);
-        part1Result = mostCommon.Select(x => x.Key).Aggregate((acc, n) => n * acc);
-
-        var leastCommon = input.OrderBy(n => n.Value).Take(3);
-        part2Result = leastCommon.Select(x => x.Key).Aggregate((acc, n) => n * acc);
+        var part1Result = ProductOfKeys(counts.OrderByDescending(n => n.Value));
+        var part2Result = ProductOfKeys(counts.OrderBy(n => n.Value));
 
         Console.WriteLine("=== Day 1 ===");
 
-        // TODO: solve part 1
         Console.WriteLine($"Part 1: {part1Result}");
 
-        // TODO: solve part 2
         Console.WriteLine($"Part 2: {part2Result}");
     }
 }
