@@ -4,20 +4,18 @@
 	public string Pattern = "roygbv";
 	public void Run()
 	{
-		// var pattern = "roygbv";
 		var current = 'r';
 		int part1Result = 0;
-
+		int part2Result = 0;
 		var program = File.ReadAllText("Days/Day2/testInput.txt");
 
 		foreach (var color in program)
 		{
 			part1Result += DistanceToColor(current, color);
+
 			current = color;
 		}
 
-
-		int part2Result = 0;
 		Console.WriteLine("=== Day 2 ===");
 
 		// TODO: solve part 1
@@ -27,31 +25,40 @@
 		Console.WriteLine($"Part 2: {part2Result}");
 	}
 
+
 	public int DistanceToColor(char current, char next)
 	{
-		var startingChar = 'r';
-		var currentIndex = Pattern.IndexOf(current);
+		var endingColor = 'v';
 		int distance = 0;
+		int i = Pattern.IndexOf(current);
+		var maxDistance = 6;
 
-		for (int i = currentIndex; i <= 6; i++)
+		if (current == next)
 		{
-			if (Pattern.IndexOf(Pattern[i]) + 1 == Pattern.Length + 1)
-			{
-				i = 0;
-			}
+			return maxDistance;
+		}
 
-			var chari = Pattern[i];
+		while (distance <= 6)
+		{
+
 			if (Pattern[i] == next)
 			{
 				break;
 			}
 
 			distance++;
+
+			if (Pattern[i] == endingColor)
+			{
+				i = 0;
+				continue;
+			}
+
+			i++;
 		}
 
 		return distance;
 
 	}
-
 
 }
