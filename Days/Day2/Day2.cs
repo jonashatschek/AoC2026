@@ -2,6 +2,11 @@
 {
 	public int Day => 2;
 	public string Pattern = "roygbv";
+
+	// public Dictionary<char, int> DistancesFromStartDictionary = new()
+	// {
+	// 	{ 'r', 0}, { 'o', 1}, { 'y',2}, { 'g', 3}, { 'b', 4}, { 'v', 5}
+	// };
 	public void Run()
 	{
 		var current = 'r';
@@ -12,30 +17,24 @@
 		foreach (var color in program)
 		{
 			part1Result += DistanceToColor(current, color);
-
 			current = color;
 		}
 
 		Console.WriteLine("=== Day 2 ===");
 
-		// TODO: solve part 1
 		Console.WriteLine($"Part 1: {part1Result}");
 
-		// TODO: solve part 2
 		Console.WriteLine($"Part 2: {part2Result}");
 	}
 
-
 	public int DistanceToColor(char current, char next)
 	{
-		var endingColor = 'v';
 		int distance = 0;
 		int i = Pattern.IndexOf(current);
-		var maxDistance = 6;
 
 		if (current == next)
 		{
-			return maxDistance;
+			return Pattern.Length;
 		}
 
 		while (distance <= 6)
@@ -48,7 +47,7 @@
 
 			distance++;
 
-			if (Pattern[i] == endingColor)
+			if (Pattern[i] == Pattern[^1])
 			{
 				i = 0;
 				continue;
@@ -58,7 +57,6 @@
 		}
 
 		return distance;
-
 	}
 
 }
