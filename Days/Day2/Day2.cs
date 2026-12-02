@@ -9,7 +9,7 @@
 	// };
 	public void Run()
 	{
-		var current = 'r';
+		var current = Pattern[0];
 		int part1Result = 0;
 		int part2Result = 0;
 		var program = File.ReadAllText("Days/Day2/testInput.txt");
