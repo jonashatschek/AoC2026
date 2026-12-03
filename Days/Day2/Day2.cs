@@ -3,22 +3,14 @@
 	public int Day => 2;
 	public string Pattern = "roygbv";
 
-	// public Dictionary<char, int> DistancesFromStartDictionary = new()
-	// {
-	// 	{ 'r', 0}, { 'o', 1}, { 'y',2}, { 'g', 3}, { 'b', 4}, { 'v', 5}
-	// };
 	public void Run()
 	{
-		var current = Pattern[0];
-		int part1Result = 0;
-		int part2Result = 0;
-		var program = File.ReadAllText("Days/Day2/testInput.txt");
 
-		foreach (var color in program)
-		{
-			part1Result += DistanceToColor(current, color);
-			current = color;
-		}
+		var program = File.ReadAllText("Days/Day2/input.txt");
+
+		int part1Result = GetTotalDistance(program);
+
+		int part2Result = GetTotalDistance(ReorderProgram(program));
 
 		Console.WriteLine("=== Day 2 ===");
 
@@ -27,36 +19,52 @@
 		Console.WriteLine($"Part 2: {part2Result}");
 	}
 
+	public int GetTotalDistance(string program)
+	{
+		var current = Pattern[0];
+		int result = 0;
+		foreach (var color in program)
+		{
+			result += DistanceToColor(current, color);
+			current = color;
+		}
+
+		return result;
+	}
+
 	public int DistanceToColor(char current, char next)
 	{
-		int distance = 0;
-		int i = Pattern.IndexOf(current);
 
 		if (current == next)
 		{
 			return Pattern.Length;
 		}
 
-		while (distance <= 6)
+		var currentIndex = Pattern.IndexOf(current);
+		var nextIndex = Pattern.IndexOf(next);
+
+		return (nextIndex - currentIndex + 6) % Pattern.Length;
+
+	}
+
+	public string ReorderProgram(string program)
+	{
+		string reorderedProgram = string.Empty;
+		var occurences = new Dictionary<char, int>();
+
+		foreach (var color in Pattern)
 		{
-
-			if (Pattern[i] == next)
-			{
-				break;
-			}
-
-			distance++;
-
-			if (Pattern[i] == Pattern[^1])
-			{
-				i = 0;
-				continue;
-			}
-
-			i++;
+			occurences.Add(color, program.Count(c => c == color));
 		}
 
-		return distance;
+		reorderedProgram = reorderedProgram.PadRight(reorderedProgram.Length + occurences['r'], 'r');
+
+		foreach (var kvp in occurences.Where(c => c.Key != 'r').OrderByDescending(c => c.Value).ThenByDescending(kvp => Pattern.IndexOf(kvp.Key)))
+		{
+			reorderedProgram = reorderedProgram.PadRight(reorderedProgram.Length + kvp.Value, kvp.Key);
+		}
+
+		return reorderedProgram;
 	}
 
 }
