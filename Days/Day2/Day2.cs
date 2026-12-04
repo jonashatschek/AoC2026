@@ -5,7 +5,6 @@
 
 	public void Run()
 	{
-
 		var program = File.ReadAllText("Days/Day2/input.txt");
 
 		int part1Result = GetTotalDistance(program);
@@ -40,16 +39,11 @@
 			return Pattern.Length;
 		}
 
-		var currentIndex = Pattern.IndexOf(current);
-		var nextIndex = Pattern.IndexOf(next);
-
-		return (nextIndex - currentIndex + 6) % Pattern.Length;
-
+		return (Pattern.IndexOf(next) - Pattern.IndexOf(current) + 6) % Pattern.Length;
 	}
 
 	public string ReorderProgram(string program)
 	{
-		string reorderedProgram = string.Empty;
 		var occurences = new Dictionary<char, int>();
 
 		foreach (var color in Pattern)
@@ -57,14 +51,13 @@
 			occurences.Add(color, program.Count(c => c == color));
 		}
 
-		reorderedProgram = reorderedProgram.PadRight(reorderedProgram.Length + occurences['r'], 'r');
+		var reorderedProgram = new string(string.Empty).PadRight(occurences['r'], 'r');
 
-		foreach (var kvp in occurences.Where(c => c.Key != 'r').OrderByDescending(c => c.Value).ThenByDescending(kvp => Pattern.IndexOf(kvp.Key)))
+		foreach (var kvp in occurences.Where(c => c.Key != 'r').OrderByDescending(kvp => Pattern.IndexOf(kvp.Key)))
 		{
 			reorderedProgram = reorderedProgram.PadRight(reorderedProgram.Length + kvp.Value, kvp.Key);
 		}
 
 		return reorderedProgram;
 	}
-
 }
