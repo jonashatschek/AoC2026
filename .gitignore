@@ -25,3 +25,4 @@ bin/Debug/net10.0/AoC2026.runtimeconfig.json
 obj/Debug/net10.0/AoC2026.sourcelink.json
 **/input.txt
 bin/Debug/net10.0/Days/Day2/testInput.txt
+bin/Debug/net10.0/Days/Day3/testInput.txt
