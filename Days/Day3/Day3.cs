@@ -1,3 +1,6 @@
+using System.Drawing;
+using System.Security.Cryptography.X509Certificates;
+
 public class Day3 : IDay
 {
     public int Day => 3;
@@ -9,50 +12,58 @@ public class Day3 : IDay
         int part1Result = 0;
         int part2Result = 0;
 
-        int[][] rows = new int[input.Length][];
-        for (int i = 0; i < input.Length; i++)
+        var points = new HashSet<Point>();
+
+        for (int r = 0; r < input.Length; r++)
         {
-            rows[i] = input[i]
-                .Select((ch, i) => (ch, i))
-                .Where(x => x.ch == '#')
-                .Select(x => x.i)
-                .ToArray();
-
-        }
-
-        for (int j = 0; j < rows.Length; j++)
-        {
-            var row = rows[j];
-
-            for (int i = 0; i < row.Length - 1; i++)
+            for (int c = 0; c < input[r].Length; c++)
             {
-
-                var current = row[i];
-
-                for (int r = i + 1; r < row.Length; r++)
+                if (input[r][c] == '#')
                 {
-                    var next = row[r];
-
-                    var distance = next - current;
-
-                    if (j + distance > rows.Length - 1)
-                    {
-                        continue;
-                    }
-
-                    var oppositeCornersRow = rows[j + distance];
-
-                    var closest = oppositeCornersRow.Any(x => x == current);
-                    var diagonal = oppositeCornersRow.Any(x => x == next);
-
-                    if (closest && diagonal)
-                    {
-                        part1Result++;
-                    }
+                    points.Add(new Point(r, c));
                 }
-
             }
         }
+
+        int maxSide = Math.Max(input.Length, input[0].Length);
+
+        foreach (var p1 in points)
+        {
+            for (int d = 1; d < maxSide; d++)
+            {
+                var topRight = new Point(p1.X, p1.Y + d);
+                var bottomLeft = new Point(p1.X + d, p1.Y);
+                var bottomRight = new Point(p1.X + d, p1.Y + d);
+
+                if (points.Contains(topRight) &&
+                    points.Contains(bottomLeft) &&
+                    points.Contains(bottomRight))
+                {
+                    part1Result++;
+                }
+            }
+        }
+
+        foreach (var p1 in points)
+        {
+            foreach (var p2 in points)
+            {
+                int dx = p2.X - p1.X;
+                int dy = p2.Y - p1.Y;
+
+                if (dx > 0 && dy >= 0)
+                {
+                    var p3 = new Point(p1.X - dy, p1.Y + dx);
+                    var p4 = new Point(p2.X - dy, p2.Y + dx);
+
+                    if (points.Contains(p3) && points.Contains(p4))
+                    {
+                        part2Result++;
+                    }
+                }
+            }
+        }
+
 
         Console.WriteLine("=== Day 3 ===");
 
